@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabby Siqueira - Baralho Cigano</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f8f1e9;
+            color: #3a2c2a;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+
+        header {
+            background-color: #5d4037;
+            color: #f8f1e9;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #8d6e63;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        header p {
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+        
+
+        nav {
+            background-color: #8d6e63;
+            padding: 15px 0;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tabs li {
+            margin: 0 15px;
+        }
+        
+        .nav-tabs a {
+            color: #f8f1e9;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-tabs a:hover, .nav-tabs a.active {
+            background-color: #5d4037;
+        }
+        
+
+        main {
+            padding: 40px 0;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h2 {
+            color: #5d4037;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+            border-bottom: 2px solid #8d6e63;
+            padding-bottom: 10px;
+        }
+        
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f8f1e9;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(61, 44, 41, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h2 {
+            color: #f8f1e9;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-bottom: none;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #8d6e63;
+            color: #f8f1e9;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #5d4037;
+        }
+        
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            background-color: #8d6e63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f1e9;
+            font-size: 3rem;
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+        
+        .service-content .price {
+            font-weight: bold;
+            color: #5d4037;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+        
+   
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            background-color: #8d6e63;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f1e9;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+        
+        .product-content .price {
+            font-weight: bold;
+            color: #5d4037;
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+        
+      
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .about-img {
+            background-color: #8d6e63;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f1e9;
+            font-size: 2rem;
+        }
+        
+        .about-content h3 {
+            color: #5d4037;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #5d4037;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #8d6e63;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+        }
+        
+
+        footer {
+            background-color: #5d4037;
+            color: #f8f1e9;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: #f8f1e9;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #d7ccc8;
+        }
+        
+
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fabby Siqueira</h1>
+            <p>Cartomante Cigana - Descubra seu destino com o baralho cigano</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul class="nav-tabs">
+                <li><a href="#home" class="active">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="home" class="tab-content active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Consultas de Baralho Cigano</h2>
+                    <p>Descubra o que as cartas revelam sobre seu passado, presente e futuro com uma consulta pessoal com Fabby Siqueira Esmeralda.</p>
+                    <a href="#services" class="btn">Agende sua consulta</a>
+                </div>
+            </div>
+            
+            <h2>Nossos Serviços</h2>
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-img">🎴</div>
+                    <div class="service-content">
+                        <h3>Consulta Básica</h3>
+                        <p>Uma leitura rápida de 60 minutos para responder suas perguntas mais urgentes.</p>
+                        <div class="price">R$ 80,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">🔮</div>
+                    <div class="service-content">
+                        <h3>Leitura Completa</h3>
+                        <p>Uma análise detalhada de 120 minutos.</p>
+                        <div class="price">R$ 130,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">💑</div>
+                    <div class="service-content">
+                        <h3>Perfume do Amor</h3>
+                        <p>Foco em atrair pessoas para sua vida amorosa.</p>
+                        <div class="price">R$ 120,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services" class="tab-content">
+            <h2>Nossos Serviços de Cartomancia</h2>
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-img">🎴</div>
+                    <div class="service-content">
+                        <h3>Consulta Básica</h3>
+                        <p>Uma leitura rápida de 30 minutos para responder suas perguntas mais urgentes.</p>
+                        <div class="price">R$ 80,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">🔮</div>
+                    <div class="service-content">
+                        <h3>Leitura Completa</h3>
+                        <p>Uma análise detalhada de 120 minutos.</p>
+                        <div class="price">R$ 130,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">💑</div>
+                    <div class="service-content">
+                        <h3>Perfume do Amor</h3>
+                        <p>Foco em atrair pessoas para sua vida amorosa.</p>
+                        <div class="price">R$ 120,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">🌌</div>
+                    <div class="service-content">
+                        <h3>Trabalhos Espirituais</h3>
+                        <p>Auxilio para varios aspectos da vida.</p>
+                        <div class="price">A partir de R$ 100,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">👪</div>
+                    <div class="service-content">
+                        <h3>Consulta Familiar</h3>
+                        <p>Análise de questões familiares e dinâmicas entre parentes.</p>
+                        <div class="price">R$ 80,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">🔄</div>
+                    <div class="service-content">
+                        <h3>Consulta Anual</h3>
+                        <p>Previsões e orientações para os próximos 12 meses.</p>
+                        <div class="price">R$ 200,00</div>
+                        <a href="#contact" class="btn">Agendar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="products" class="tab-content">
+            <h2>Nossos Produtos</h2>
+            <div class="products">
+                <div class="product-card">
+                    <div class="product-img">📿</div>
+                    <div class="product-content">
+                        <h3>Baralho Cigano Tradicional</h3>
+                        <p>Baralho completo com 36 cartas e manual de interpretação.</p>
+                        <div class="price">R$ 65,00</div>
+                        <a href="#contact" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-content">
+                        <h3>Vela Ritualística</h3>
+                        <p>Vela artesanal para rituais e limpeza energética.</p>
+                        <div class="price">R$ 35,00</div>
+                        <a href="#contact" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">📖</div>
+                    <div class="product-content">
+                        <h3>Livro de Cartomancia</h3>
+                        <p>Guia completo para aprender a ler o baralho cigano.</p>
+                        <div class="price">R$ 75,00</div>
+                        <a href="#contact" class="btn">Comprar</a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-img">🧿</div>
+                    <div class="product-content">
+                        <h3>Kit Proteção</h3>
+                        <p>Contém vela, incenso e amuleto protetor.</p>
+                        <div class="price">R$ 90,00</div>
+                        <a href="#contact" class="btn">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about" class="tab-content">
+            <h2>Sobre Fabiane Siqueira</h2>
+            <div class="about">
+                <div class="about-img">
+                    
+                </div>
+                <div class="about-content">
+                    <h3>Minha Jornada com o Baralho Cigano</h3>
+                    <p>Desde criança, fui abençoada com o dom da clarividência. Aos 12 anos, minha avó cigana me ensinou os segredos do baralho cigano, uma tradição que passa de geração em geração em nossa família.</p>
+                    <p>Com mais de 30 anos de experiência, já ajudei centenas de pessoas a encontrar clareza, direção e paz interior através das cartas. Minha abordagem é direta, mas compassiva, sempre com o objetivo de empoderar meus clientes.</p>
+                    <p>Acredito que as cartas não determinam nosso destino, mas nos mostram os caminhos possíveis e as energias que nos cercam, permitindo que façamos escolhas mais conscientes.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="tab-content">
+            <h2>Agende sua Consulta ou Encomende Produtos</h2>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Nome:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telefone:</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Serviço/Produto de interesse:</label>
+                        <select id="service" name="service">
+                            <option value="">Selecione...</option>
+                            <option value="consulta-basica">Consulta Básica (R$ 80)</option>
+                            <option value="leitura-completa">Leitura Completa (R$ 150)</option>
+                            <option value="consulta-amor">Consulta de Amor (R$ 120)</option>
+                            <option value="baralho">Baralho Cigano (R$ 65)</option>
+                            <option value="vela">Vela Ritualística (R$ 35)</option>
+                            <option value="livro">Livro de Cartomancia (R$ 75)</option>
+                            <option value="kit">Kit Proteção (R$ 90)</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensagem:</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn">Enviar</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>Fabby Siquira - Cartomante Cigana</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>&copy; 2023 Todos os direitos reservados</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.nav-tabs a');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+
+                    this.classList.add('active');
+                    
+                    const target = this.getAttribute('href');
+                    document.querySelector(target).classList.add('active');
+                });
+            });
+            
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Mensagem enviada com sucesso! Entrarei em contato em breve.');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+    
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
